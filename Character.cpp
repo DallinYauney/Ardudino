@@ -5,7 +5,7 @@
 const char charCode = 0b10111100;
 
 // Implement methods for the CharacterPosition class
-CharacterPosition::CharacterPosition() : row(1), col(2) {}
+CharacterPosition::CharacterPosition() : row(1), col(0) {}
 
 void CharacterPosition::set(int newRow, int newCol) {
    row = newRow;
@@ -80,3 +80,4 @@ void Character::display(Display display) {
 
 int Character::getCol() { return position.getCol(); }
 int Character::getRow() { return position.getRow(); }
+CharacterPosition* Character::getPosition() { return &position; }

@@ -4,20 +4,29 @@
 #include <array> // standard C arrays are so awful
 
 class Obstacle {
-    private:
+    protected:
     float position;
     int row;
     std::array<ObstacleComponent, 12> components;
 
     public:
-    Obstacle() {
-        row = -1;
-        position = -1;
+    Obstacle() :
+    row(-1),
+    position(-1)
+    {
+        // row = -1;
+        // position = -1;
 
         components = {
             // empty components (default constructor) are inserted by default I'm pretty sure
         };
     }
+
+    Obstacle(int row, std::array<ObstacleComponent, 12> components) :
+    row(row),
+    position(row * 100),
+    components(components)
+    {}
 
     /**
      * Displays its contents onto the screen 
@@ -69,5 +78,9 @@ class Obstacle {
             if(globalRow >= 0) return false;
         }
         return true;
+    }
+
+    void bodgeReset() {
+        row = 17;
     }
 };

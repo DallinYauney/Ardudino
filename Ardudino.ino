@@ -19,7 +19,11 @@ void setup(){
 }
 
 void loop(){
-  game.update();
+  bool result = game.update();
 
   delay(gameSpeed); // Uses dynamic speed variable
+
+  if(result == false) {
+    setup();
+  }
 }

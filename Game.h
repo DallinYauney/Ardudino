@@ -4,7 +4,7 @@
 #include <Arduino.h>
 #include "Character.h"
 #include "Display.h"
-#include "Obstacles/Obstacles.cpp"
+#include "ObstacleManager.cpp"
 #include "Score.cpp"
 
 class Game {
@@ -12,6 +12,7 @@ private:
    Display display;
    Character character;
    // Obstacle obstacles;
+   ObstacleManager obstacleManager;
    Score score;
 
    unsigned long prevTimestamp;
@@ -29,7 +30,7 @@ public:
    Game();
 
    void begin();
-   void update();
+   bool update();
 };
 
 #endif

@@ -1,13 +1,16 @@
 #include "Game.h"
+// #include "Character.h"
 
-Game::Game()
-   : prevTimestamp(0),
-     gameSpeed(500) // starting update speeed 
-   {
-   display = Display();
-   character = Character();
-   score = Score();
-}
+Game::Game() :
+   prevTimestamp(0),
+   gameSpeed(500),
+   display(Display()),
+   character(Character()),
+   score(Score()),
+   obstacleManager(ObstacleManager(character.getPosition()))
+   {}
+
+
 
 void Game::begin() {
    display.begin();
@@ -15,7 +18,7 @@ void Game::begin() {
    randomSeed(analogRead(A0)); // Seed randomizer using background static voltage noise (random.seed())
 }
 
-void Game::update() {
+bool Game::update() {
    unsigned long currentTimestamp = millis();
 
    if (currentTimestamp - prevTimestamp < (unsigned long)gameSpeed) {
@@ -27,11 +30,15 @@ void Game::update() {
 
    // Handle physics frame updates
    character.update(deltaTime);
-   // osbtacle.update(deltaTime);
+   bool result = obstacleManager.update(deltaTime);
    score.update(deltaTime);
+   // popup.update(deltaTime);
    
    // Have each component render their contents to the display
    character.display(display);
-   // obstacle.display(display);
-   score.display(display); // Display renders on top of obstacles, so it gets called last
+   obstacleManager.display(display);
+   score.display(display); // Display renders on top of obstacles, so it gets called after
+   // popup.display(display); // Popup shows over everything, so it's very last
+
+   return result;
 }

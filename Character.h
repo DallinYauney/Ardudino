@@ -36,6 +36,7 @@ public:
    int getCol();
    int getRow();
    void jump();
+   CharacterPosition* getPosition();
 };
 
 #endif
