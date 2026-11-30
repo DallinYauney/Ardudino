@@ -54,24 +54,24 @@ class ObstacleComponent {
         return isEmpty;
     }
 
-    void becomeTree(int dCol) {
+    void becomeTree(int pos) {
         isEmpty = false;
         dRow = 1;
-        dCol = dCol;
+        dCol = pos;
         characterCode = 0b11001000;
     }
 
-    void becomeBird(int dCol) {
+    void becomeBird(int pos) {
         isEmpty = false;
         dRow = 0;
-        dCol = dCol;
+        dCol = pos;
         characterCode = 0b11011010;
     }
 
-    void becomeBox(int dCol) {
+    void becomeBox(int pos) {
         isEmpty = false;
         dRow = 1;
-        dCol = dCol;
+        dCol = pos;
         characterCode = 0b11011011;
     }
 };

@@ -135,9 +135,12 @@ class Obstacle {
     }
 
     void reset(int col) {
-        becomeRandom();
         col = col;
         position = col*100;
+        isEmpty = false;
+        constructorIndex = 0;
+
+        becomeRandom();
     }
 
 
@@ -159,6 +162,7 @@ class Obstacle {
 
         // becomeSingleTree();
         becomeDoubleBox();
+        // becomeBasicNeedle();
     }
 
     int testFunc() {
@@ -168,21 +172,16 @@ class Obstacle {
     void becomeGeneric() {
         isEmpty = false;
         constructorIndex = 0;
-        // col = 17;
-        // position = col * 100;
     }
 
     void becomeSingleTree() {
         becomeGeneric();
-        // col = 17;
-        // position = col * 100;
-        // components[constructorIndex++].becomeTree(0);
-        components[0].becomeTree(0);
+        components[constructorIndex++].becomeTree(0);
     }
 
     void becomeDoubleBox() {
         becomeGeneric();
-        components[constructorIndex++].becomeBox(-5);
+        components[constructorIndex++].becomeBox(0);
         components[constructorIndex++].becomeBox(1);
     }
 

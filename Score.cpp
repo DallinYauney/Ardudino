@@ -11,7 +11,7 @@ class Score {
     }
 
     void update(int deltaTime) {
-        score += deltaTime / 35.0;
+        score += deltaTime / 44.0;
     }
 
     void setScore(long value) {

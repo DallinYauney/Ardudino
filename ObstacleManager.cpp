@@ -14,8 +14,8 @@ class ObstacleManager {
     ObstacleManager(CharacterPosition* characterPosition) :
         characterPosition(characterPosition)
         {
-            obstacles[0].becomeSingleTree();
-            // obstacles[0].reset(10);
+            // obstacles[0].becomeSingleTree();
+            obstacles[0].reset(17);
         }
 
     /**
