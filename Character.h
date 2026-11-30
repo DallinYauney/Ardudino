@@ -35,6 +35,7 @@ public:
    void display(Display display);
    int getCol();
    int getRow();
+   float getHeight();
    void jump();
    CharacterPosition* getPosition();
 };

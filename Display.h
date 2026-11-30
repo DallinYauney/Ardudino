@@ -3,7 +3,7 @@
 
 #include <Arduino.h>
 #include <LiquidCrystal.h>
-#include <string>
+// #include <string>
 #include "Utils.h"
 
 // Concrete implementation of the IPositionable interface for tracking cursor position
@@ -30,8 +30,10 @@ public:
 
    void begin();
    void writeCharAt(int row, int col, char character);
-   void writeTextAt(int row, int col, const std::string text);
+   // void writeTextAt(int row, int col, const std::string text);
+   void writeTextAt(int row, int col, const String text);
    void writeIntAt(int row, int col, int value);
+   void clear();
    void clearRow(int row);
    void clearCharAt(int row, int col);
 };

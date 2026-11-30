@@ -6,14 +6,15 @@
 #include "Display.h"
 #include "ObstacleManager.cpp"
 #include "Score.cpp"
+#include "Popup.cpp"
 
 class Game {
 private:
    Display display;
    Character character;
-   // Obstacle obstacles;
    ObstacleManager obstacleManager;
    Score score;
+   Popup popup;
 
    unsigned long prevTimestamp;
    int gameSpeed;
