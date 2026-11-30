@@ -1,37 +1,43 @@
 #include "Display.h"
-// #include <string>
+#include <math.h>
 
 class Score {
     private:
-    int score;
+    double score;
 
     public:
     void display(Display display) {
-        // int digits = log10(score);
-        // display.writeTextAt(0, 16 - digits, std::to_string(score));
-        // for(char character : )
-        // display.writeTextAt(0, 16-5, "SCORE");
-        
         writeNumberTo(score, 0, 15, display);
     }
 
     void update(int deltaTime) {
-        score += deltaTime / 5;
+        score += deltaTime / 35.0;
     }
 
-    void setScore(int value) {
+    void setScore(long value) {
         score = value;
     }
 
     char digitToLCDChar(int digit) {
-        return digit + 0b00110010; // code for `0`, after which the digits occur sequentially
+        return digit + 0b00110000; // code for `0`, after which the digits occur sequentially
     }
 
-    void writeNumberFrom(int number, int row, int col, Display display) {
-        int digits = log10(number)+1;
-        for(int i=digits-1; i>=0; i++) {
-            int magnitude = pow(10, i);
-            int firstDigit = number / magnitude;
+    long pow10(int exp) {
+        long output = 1;
+        for(int i=0; i<exp; i++) {
+            output *= 10;
+        }
+        return output;
+    }
+
+    void writeNumberFrom(long number, int row, int col, Display display) {
+        int digits = log10(number) + 1;
+        for(int i=digits-1; i>=0; i--) {
+            long firstDigit;
+            long magnitude;
+
+            magnitude = pow10(i);
+            firstDigit = floor(number / magnitude);
 
             display.writeCharAt(
                 row,
@@ -39,12 +45,12 @@ class Score {
                 digitToLCDChar(firstDigit)
             );
 
-            number -= (magnitude * firstDigit);
+            number -= magnitude * firstDigit;
             col++;
         }
     }
 
-    void writeNumberTo(int number, int row, int col, Display display) {
+    void writeNumberTo(long number, int row, int col, Display display) {
         int digits = log10(number)+1;
         writeNumberFrom(
             number,
