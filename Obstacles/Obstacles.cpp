@@ -191,7 +191,7 @@ class Obstacle {
             &becomeBasicNeedle,
             &becomeSingleTree,
             &becomeBird,
-            &becomeDoubleBox,
+            &becomeTripleBox,
         };
 
         int numObstacles = sizeof(possibleObstacles)/sizeof(possibleObstacles[0]);
@@ -214,10 +214,11 @@ class Obstacle {
         components[constructorIndex++].becomeTree(0);
     }
 
-    void becomeDoubleBox() {
+    void becomeTripleBox() {
         becomeGeneric();
         components[constructorIndex++].becomeBox(0);
         components[constructorIndex++].becomeBox(1);
+        components[constructorIndex++].becomeBox(2);
     }
 
     void becomeBasicNeedle() {

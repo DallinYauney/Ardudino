@@ -19,9 +19,7 @@ int CharacterPosition::getRow() { return row; }
 int CharacterPosition::getCol() { return col; }
 
 
-// Character::Character()
 Character::Character() :
-// position(CharacterPosition())
 velocity(0),
 height(0)
    { }
@@ -49,32 +47,33 @@ void Character::updatePosition() {
    }
 }
 
-void Character::update(int deltaTime, Button &button) {
-   /// VELOCITY ///
-   velocity -= 0.05 * deltaTime; // apply gravity (down is negative)
-   handleJump(button);
-   height += velocity; // apply velocity
+const float velocityDampen = 100;
 
-   // TODO: do cool velocity things like having the gravity be less when button is pushed and what not.
+void Character::update(int deltaTime, Button &button) {
+   // increase gravity if button not pressed
+   double gravity;
+   if(!button.isOn()) {
+      gravity = 0.18;
+   } else {
+      gravity = 0.06;
+   }
+
+   velocity -= gravity * deltaTime; // apply gravity (down is negative)
+
+
+   handleJump(button);
+   // height += velocity; // apply velocity
+   height += velocity * (deltaTime / velocityDampen);
 
    // Check for edge cases (after movement has finished)
    if(height <= 0) {
+      // prevent character from falling through the ground
       height = 0;
 
       // prevent speed accumulating on the ground
       velocity = 0;
-      height += velocity;
-      // height += velocity * deltaTime;
-
-      // prevent character from falling through the ground
    }
 
-   if(velocity < -1000) {
-      velocity = 0;
-      height = 0;
-   }
-   
-   // height = 0;
    updatePosition();
 }
 
@@ -82,8 +81,6 @@ void Character::display(Display display) {
    display.writeCharAt(
       position.getRow(),
       position.getCol(),
-      // getPosition().getRow(),
-      // getPosition().getCol(),
       charCode
    );
 }
@@ -91,12 +88,5 @@ void Character::display(Display display) {
 int Character::getCol() { return position.getCol(); }
 int Character::getRow() { return position.getRow(); }
 float Character::getHeight() { return height + 0; }
-CharacterPosition Character::getPosition() {
-   return position;
-
-   // CharacterPosition &output = position;
-   // return output;
-}
-float Character::getVelocity() {
-   return velocity * 1;
-}
+CharacterPosition Character::getPosition() { return position; }
+float Character::getVelocity() { return velocity * 1; }

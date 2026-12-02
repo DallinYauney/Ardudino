@@ -26,8 +26,8 @@ private:
    int jumpTimer; //integer tracker
    void handleJump(Button &button);
    void updatePosition();
-   float velocity;
-   float height;
+   double velocity;
+   double height;
    // Button &button;
 
 
