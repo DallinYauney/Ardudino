@@ -10,7 +10,7 @@ class Obstacle {
 
     public:
     int constructorIndex;
-    ObstacleComponent components[12];
+    ObstacleComponent components[4];
     Obstacle() :
     isEmpty(true)
     {
@@ -156,6 +156,8 @@ class Obstacle {
         void (Obstacle::*possibleObstacles[])() {
             &becomeJumpNeedle,
             &becomeFallNeedle,
+            &becomeJumpFallNeedle,
+            // &becomeFallJumpNeedle,
             &becomeSingleTree,
             &becomeBird,
             &becomeTripleBox,
@@ -199,6 +201,20 @@ class Obstacle {
         components[constructorIndex++].becomeTree(0);
         components[constructorIndex++].becomeBird(2);
     }
+
+    void becomeJumpFallNeedle() {
+        becomeGeneric();
+        components[constructorIndex++].becomeTree(0);
+        components[constructorIndex++].becomeBird(2);
+        components[constructorIndex++].becomeTree(4);
+    }
+
+    // void becomeFallJumpNeedle() {
+    //     becomeGeneric();
+    //     components[constructorIndex++].becomeBird(0);
+    //     components[constructorIndex++].becomeTree(2);
+    //     components[constructorIndex++].becomeBird(4);
+    // }
     
     void becomeBird() {
         becomeGeneric();

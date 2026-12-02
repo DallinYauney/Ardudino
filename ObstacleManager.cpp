@@ -12,7 +12,7 @@ class ObstacleManager {
     ObstacleManager()
     {
         for(Obstacle &obstacle : obstacles) {
-            int spawnLocation = max(17, getRightBound() + 7);
+            int spawnLocation = max(17, getRightBound() + 4);
             obstacle.reset(spawnLocation);
         }
     }
@@ -23,7 +23,7 @@ class ObstacleManager {
     bool update(int deltaTime, CharacterPosition testPos) {
         for(Obstacle &obstacle : obstacles) {
             if(obstacle.isOffscreenLeft()) {
-                int spawnLocation = max(17, getRightBound() + 7);
+                int spawnLocation = max(17, getRightBound() + getRandomSpacing());
                 obstacle.reset(spawnLocation);
             }
 
@@ -39,18 +39,16 @@ class ObstacleManager {
         return false;
     }
 
-    bool update(int deltaTime) {
-        for(Obstacle &obstacle : obstacles) {
-            obstacle.update(deltaTime);
-        }
-    }
-
     void display(Display display) {
         for(Obstacle &obstacle : obstacles) {
             obstacle.display(display);
         }
+    }
 
-        // display.writeCharAt(0, 0, 'f');
+    int getRandomSpacing() {
+        // minimum 4 because 2 for off-by-one errors on both sides, plus one
+        // space to land on and another to jump from
+        return 4 + (rand() % 4);
     }
 
     int getRightBound() {

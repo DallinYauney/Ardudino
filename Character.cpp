@@ -30,7 +30,7 @@ height(0)
  * We don't have button functionality yet so this is just a placeholder.
  */
 void Character::handleJump(Button &button) {
-   if(button.justPressed() && height <=10) {
+   if(button.justPressed() && height <=30) {
       height = 30;
       velocity = 50;
    } else if(button.justReleased() && velocity > -10) {
@@ -42,7 +42,7 @@ void Character::handleJump(Button &button) {
  * Updates the position of the character on the display.
  */
 void Character::updatePosition() {
-   if(height < 10) {
+   if(height < 30) {
       position.setRow(1);
       LCDCharCode = runSprite;
       if(runTimer >= 300) {
