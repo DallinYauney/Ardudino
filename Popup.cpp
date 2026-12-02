@@ -51,8 +51,8 @@ class Popup {
 
     void beginGame() {
         showLineCentered("Welcome!", 0);
-        showLineCentered("WW", 1);
-        // showLineCentered("Button to Jump!", 1);
+        // showLineCentered("WW", 1);
+        showLineCentered("Button to Jump!", 1);
     }
 
     private:

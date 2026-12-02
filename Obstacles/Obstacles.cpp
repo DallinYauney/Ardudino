@@ -20,12 +20,6 @@ class Obstacle {
         // reset(17);
     }
 
-    // Obstacle(int row, ObstacleComponent componentList[12]) :
-    // row(row),
-    // position(row * 100),
-    // components(componentList)
-    // {}
-
     /**
      * Displays its contents onto the screen 
      */
@@ -70,7 +64,7 @@ class Obstacle {
     void update(int deltaTime) {
         if(isEmpty) return;
         position -= 0.25 * deltaTime; // scroll left at set speed
-        col = (int)(position / 100);
+        col = (int)floor(position / 100);
     }
 
     int getPosition() {
