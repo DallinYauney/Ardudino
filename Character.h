@@ -32,6 +32,7 @@ private:
    double height;
    char LCDCharCode;
    int runSprite;
+   int runTimer;
    // char groundSprites[2];
    // char jumpSprites[5];
    // Button &button;

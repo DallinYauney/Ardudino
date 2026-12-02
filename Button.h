@@ -18,6 +18,7 @@ class Button {
     bool isOn();
     bool justChanged();
     bool justPressed();
+    bool justReleased();
     void debug(Display display);
 };
 

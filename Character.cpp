@@ -33,6 +33,8 @@ void Character::handleJump(Button &button) {
    if(button.justPressed() && height <=10) {
       height = 30;
       velocity = 50;
+   } else if(button.justReleased() && velocity > -10) {
+      velocity = -10;
    }
 }
 
@@ -43,7 +45,10 @@ void Character::updatePosition() {
    if(height < 10) {
       position.setRow(1);
       LCDCharCode = runSprite;
-      runSprite = ++runSprite % 2;
+      if(runTimer >= 300) {
+         runTimer = 0;
+         runSprite = ++runSprite % 2;
+      }
    } else if(height < 100) {
       position.setRow(1);
       if(velocity > 0) {
@@ -51,7 +56,7 @@ void Character::updatePosition() {
       } else {
          LCDCharCode = 3; // Jump 1 reverse
       }
-   } else if(height < 120) {
+   } else if(height < 145) {
       position.setRow(0);
       if(velocity > 0) {
          LCDCharCode = 4; // Jump 2
@@ -91,6 +96,7 @@ void Character::update(int deltaTime, Button &button) {
       velocity = 0;
    }
 
+   runTimer += deltaTime;
    updatePosition();
 }
 

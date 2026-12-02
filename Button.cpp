@@ -27,6 +27,10 @@ bool Button::justPressed() {
     return (isOn() && justChanged());
 }
 
+bool Button::justReleased() {
+    return (!isOn() && justChanged());
+}
+
 void Button::debug(Display display) {
     char output;
     if(isOn()) {
