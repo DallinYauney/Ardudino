@@ -1,9 +1,17 @@
+const char groundChars[] = {
+    0b01011100, // yen
+    0b11010111, // power line
+    0b01111011, // left curly brace
+    0b11001110, // newton
+    0b01111111, // left arrow
+};
+
+
 class ObstacleComponent {
     protected:
     bool isEmpty;
     int dRow;
     int dCol;
-    // char characterCode;
 
     public:
     char characterCode;
@@ -12,7 +20,6 @@ class ObstacleComponent {
     isEmpty(true),
     dRow(0),
     dCol(0),
-    // characterCode(0b00100000)
     characterCode(0b00101111)
     {}
 
@@ -39,19 +46,21 @@ class ObstacleComponent {
         characterCode = 'q';
     }
 
-    void becomeTree(int pos) {
+    void becomeGround(int pos) {
         isEmpty = false;
         dRow = 1;
         dCol = pos;
-        // characterCode = 0b11001000;
-        characterCode = 0b01011100;
+
+        int numObstacles = sizeof(groundChars)/sizeof(groundChars[0]);
+        char targetChar = groundChars[rand() % numObstacles];
+
+        characterCode = targetChar;
     }
 
     void becomeBird(int pos) {
         isEmpty = false;
         dRow = 0;
         dCol = pos;
-        // characterCode = 0b11011010;
         characterCode = 0b11001101;
     }
 

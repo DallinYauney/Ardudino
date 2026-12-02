@@ -38,10 +38,6 @@ class Obstacle {
             display.writeCharAt(
                 globalRow(component),
                 globalCol(component),
-
-                // 0,2,
-
-                // 'y'
                 component.getChar()
             );
         }
@@ -52,7 +48,7 @@ class Obstacle {
      */
     void update(int deltaTime) {
         if(isEmpty) return;
-        position -= 0.4 * deltaTime; // scroll left at set speed
+        position -= 0.32 * deltaTime; // scroll left at set speed
         col = (int)floor(position / 100);
     }
 
@@ -160,7 +156,7 @@ class Obstacle {
             // &becomeFallJumpNeedle,
             &becomeSingleTree,
             &becomeBird,
-            &becomeTripleBox,
+            &becomeQuadBox,
         };
 
         int numObstacles = sizeof(possibleObstacles)/sizeof(possibleObstacles[0]);
@@ -180,42 +176,36 @@ class Obstacle {
 
     void becomeSingleTree() {
         becomeGeneric();
-        components[constructorIndex++].becomeTree(0);
+        components[constructorIndex++].becomeGround(0);
     }
 
-    void becomeTripleBox() {
+    void becomeQuadBox() {
         becomeGeneric();
         components[constructorIndex++].becomeBox(0);
         components[constructorIndex++].becomeBox(1);
         components[constructorIndex++].becomeBox(2);
+        components[constructorIndex++].becomeBox(3);
     }
 
     void becomeJumpNeedle() {
         becomeGeneric();
         components[constructorIndex++].becomeBird(0);
-        components[constructorIndex++].becomeTree(2);
+        components[constructorIndex++].becomeGround(2);
     }
 
     void becomeFallNeedle() {
         becomeGeneric();
-        components[constructorIndex++].becomeTree(0);
+        components[constructorIndex++].becomeGround(0);
         components[constructorIndex++].becomeBird(2);
     }
 
     void becomeJumpFallNeedle() {
         becomeGeneric();
-        components[constructorIndex++].becomeTree(0);
+        components[constructorIndex++].becomeGround(0);
         components[constructorIndex++].becomeBird(2);
-        components[constructorIndex++].becomeTree(4);
+        components[constructorIndex++].becomeGround(4);
     }
 
-    // void becomeFallJumpNeedle() {
-    //     becomeGeneric();
-    //     components[constructorIndex++].becomeBird(0);
-    //     components[constructorIndex++].becomeTree(2);
-    //     components[constructorIndex++].becomeBird(4);
-    // }
-    
     void becomeBird() {
         becomeGeneric();
         components[constructorIndex++].becomeBird(0);

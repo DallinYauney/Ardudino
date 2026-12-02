@@ -25,7 +25,6 @@ public:
 class Character {
 private:
    CharacterPosition position;
-   int jumpTimer; //integer tracker
    void handleJump(Button &button);
    void updatePosition();
    double velocity;

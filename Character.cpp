@@ -21,6 +21,8 @@ int CharacterPosition::getCol() { return col; }
 
 Character::Character() :
 LCDCharCode(0),
+runSprite(0),
+runTimer(0),
 velocity(0),
 height(0)
    { }
