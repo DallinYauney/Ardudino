@@ -6,6 +6,14 @@ const char groundChars[] = {
     0b01111111, // left arrow
 };
 
+const char birdChars[] = {
+    0b11001101,
+    0b11011111,
+    0b01011110,
+    0b01100000,
+    0b11101011,
+};
+
 
 class ObstacleComponent {
     protected:
@@ -61,7 +69,11 @@ class ObstacleComponent {
         isEmpty = false;
         dRow = 0;
         dCol = pos;
-        characterCode = 0b11001101;
+
+        int numObstacles = sizeof(birdChars)/sizeof(birdChars[0]);
+        char targetChar = birdChars[rand() % numObstacles];
+
+        characterCode = targetChar;
     }
 
     void becomeBox(int pos) {
