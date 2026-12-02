@@ -22,9 +22,11 @@ int DisplayCursor::getCol() const { return col; }
 // Implement Display logic methods
 Display::Display()
    : cursor(),
-     lcd(12, 11, 5, 4, 3, 2) {  // Pin mappings
+     lcd(12, 11, 5, 4, 3, 2)
+   {  // Pin mappings
    // delay(3);
-}
+      begin();
+   }
 
 void Display::begin() {
    lcd.begin(16, 2);

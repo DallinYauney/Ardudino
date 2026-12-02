@@ -10,19 +10,17 @@ Game::Game() :
    // obstacleManager(ObstacleManager(&character.getPosition())),
    // obstacleManager(),
    // score(Score()),
-   // popup(display),
+   popup(&display),
    gameActive(true)
    {}
 
 
 
 void Game::begin() {
-   display.begin();
-
    prevTimestamp = millis();
    randomSeed(analogRead(A0)); // Seed randomizer using background static voltage noise (random.seed())
 
-   popup.beginGame(display);
+   popup.beginGame();
    // display.writeTextAt(1,1,"Test");
    delay(1500);
    score.setScore(0);
@@ -40,8 +38,8 @@ bool Game::update() {
 
    if(!gameActive) {
       button.update(deltaTime);
-      bool restart = popup.update(deltaTime, false, button, display);
-      popup.display(display);
+      bool restart = popup.update(deltaTime, false, button);
+      popup.display();
 
       // score.setScore(deltaTime);
       // score.display(display);

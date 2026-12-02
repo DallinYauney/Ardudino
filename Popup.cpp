@@ -6,34 +6,35 @@ class Popup {
     public:
     // std::string firstLine;
     // std::string secondLine;
-    // Display &lcd;
+    Display *lcd;
     String firstLine;
     String secondLine;
     bool gameGoodSoFar;
     int timer;
 
-    // Popup(Display lcd) :
-    // lcd(lcd),
-    Popup():
+    Popup(Display *lcd) :
+    lcd(lcd),
+    // Popup():
     gameGoodSoFar(true)
     {}
 
-    void display(Display display) {
+    void display() {
         if(secondLine.length() != 0) {
-            showLineCentered(display, secondLine, 1);
+            showLineCentered(secondLine, 1);
         }
         if(firstLine.length() != 0) {
-            showLineCentered(display, firstLine, 0);
+            showLineCentered(firstLine, 0);
         }
     }
 
-    bool update(int deltaTime, bool gameStillGoing, Button &button, Display display) {
+    bool update(int deltaTime, bool gameStillGoing, Button &button) {
         if(!gameStillGoing && gameGoodSoFar) {
             // Game just ended
             firstLine  = "Game Over!";
             secondLine = "Press To Restart";
 
-            display.clear();
+            // display.clear();
+            lcd->clear();
 
             gameGoodSoFar = false;
 
@@ -48,16 +49,17 @@ class Popup {
         return false;
     }
 
-    void beginGame(Display display) {
-        showLineCentered(display, "Welcome!", 0);
-        showLineCentered(display, "Button to Jump!", 1);
+    void beginGame() {
+        showLineCentered("Welcome!", 0);
+        showLineCentered("WW", 1);
+        // showLineCentered("Button to Jump!", 1);
     }
 
     private:
     // void showLineCentered(Display display, std::string text, int row) {
-    void showLineCentered(Display display, String text, int row) {
+    void showLineCentered(String text, int row) {
         int blanks = 16 - text.length();
         int startOffset = blanks / 2;
-        display.writeTextAt(row, startOffset, text);
+        lcd->writeTextAt(row, startOffset, text);
     }
 };
