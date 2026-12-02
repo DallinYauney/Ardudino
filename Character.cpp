@@ -4,7 +4,7 @@
 // Implement methods for the CharacterPosition class
 CharacterPosition::CharacterPosition() :
 row(1),
-col(0)
+col(1)
 {}
 
 void CharacterPosition::set(int newRow, int newCol) {

@@ -3,7 +3,7 @@
 
 Game::Game() :
    // prevTimestamp(0),
-   gameSpeed(100),
+   gameSpeed(75),
    // display(Display()),
    button(Button(7)),
    // character(Character()),
@@ -40,6 +40,7 @@ bool Game::update() {
       button.update(deltaTime);
       bool restart = popup.update(deltaTime, false, button);
       popup.display();
+      score.display(display);
 
       return restart;
    }
