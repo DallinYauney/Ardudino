@@ -2,7 +2,6 @@
 #include "Display.h"
 #include "Character.h"
 #include "Obstacles/Obstacles.cpp"
-// #include "Obstacles/TreeObstacle.cpp"
 
 class ObstacleManager {
     private:
@@ -10,8 +9,6 @@ class ObstacleManager {
     Obstacle obstacles[4];
 
     public:
-    // ObstacleManager(CharacterPosition *characterPosition) :
-    // characterPosition(characterPosition)
     ObstacleManager()
     {
         for(Obstacle &obstacle : obstacles) {

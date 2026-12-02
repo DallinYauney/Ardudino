@@ -2,40 +2,6 @@
 #include "../Character.h"
 #include "ObstacleComponent.cpp"
 
-    // void becomeSingleTree(Obstacle& obstacle) {
-    //     // becomeGeneric();
-    //     obstacle.components[obstacle.constructorIndex].becomeTree(0);
-    // }
-
-
-    // void becomeRandom(Obstacle obstacle) {
-    // // void becomeRandom() {
-    //     // list of each "become" function, to be randomly chosen and called
-    //     // void (Obstacle::*possibleObstacles[])() = {
-    //     //     becomeSingleTree,
-    //     //     becomeDoubleBox,
-    //     //     becomeBasicNeedle,
-    //     // };
-
-    //     // int numObstacles = sizeof(possibleObstacles)/sizeof(possibleObstacles[0]);
-    //     // auto targetObstacle = possibleObstacles[rand() % numObstacles];
-    //     // auto targetObstacle = testFunc;
-
-    //     // becomeBird();
-    //     // becomeBasicNeedle();
-    //     // becomeSingleTree();
-    //     // becomeDoubleBox();
-
-    //     auto targetObstacle = becomeSingleTree;
-
-    //     targetObstacle(obstacle);
-
-    //     // void (Obstacle::*first)() = becomeSingleTree;
-
-    //     // *targetObstacle ();
-
-    // }
-
 class Obstacle {
     protected:
     bool isEmpty;
@@ -188,7 +154,8 @@ class Obstacle {
 
     void becomeRandom(Obstacle obstacle) {
         void (Obstacle::*possibleObstacles[])() {
-            &becomeBasicNeedle,
+            &becomeJumpNeedle,
+            &becomeFallNeedle,
             &becomeSingleTree,
             &becomeBird,
             &becomeTripleBox,
@@ -221,10 +188,16 @@ class Obstacle {
         components[constructorIndex++].becomeBox(2);
     }
 
-    void becomeBasicNeedle() {
+    void becomeJumpNeedle() {
         becomeGeneric();
         components[constructorIndex++].becomeBird(0);
         components[constructorIndex++].becomeTree(2);
+    }
+
+    void becomeFallNeedle() {
+        becomeGeneric();
+        components[constructorIndex++].becomeTree(0);
+        components[constructorIndex++].becomeBird(2);
     }
     
     void becomeBird() {
