@@ -7,16 +7,17 @@
 class ObstacleManager {
     private:
     CharacterPosition *characterPosition;
-    Obstacle obstacles[2];
+    Obstacle obstacles[4];
 
     public:
     // ObstacleManager(CharacterPosition *characterPosition) :
     // characterPosition(characterPosition)
     ObstacleManager()
     {
-        // obstacles[0].becomeSingleTree();
-        obstacles[0].reset(17);
-        obstacles[1].reset(25);
+        for(Obstacle &obstacle : obstacles) {
+            int spawnLocation = max(17, getRightBound() + 7);
+            obstacle.reset(spawnLocation);
+        }
     }
 
     /**
@@ -55,15 +56,9 @@ class ObstacleManager {
         // display.writeCharAt(0, 0, 'f');
     }
 
-    // char getCharacterRow() {
-    //     if(characterPosition.getRow() == 0) {
-    //         return 'T';
-    //     }
-    //     return 'B';
-    // }
-
     int getRightBound() {
-        int max = obstacles[0].getRightBound();
+        int max = INT8_MIN;
+        // int max = 17;
         for(Obstacle obstacle : obstacles) {
             if(obstacle.getIsEmpty()) {
                 continue;

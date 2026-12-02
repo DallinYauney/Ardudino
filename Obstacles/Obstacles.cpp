@@ -2,42 +2,65 @@
 #include "../Character.h"
 #include "ObstacleComponent.cpp"
 
+    // void becomeSingleTree(Obstacle& obstacle) {
+    //     // becomeGeneric();
+    //     obstacle.components[obstacle.constructorIndex].becomeTree(0);
+    // }
+
+
+    // void becomeRandom(Obstacle obstacle) {
+    // // void becomeRandom() {
+    //     // list of each "become" function, to be randomly chosen and called
+    //     // void (Obstacle::*possibleObstacles[])() = {
+    //     //     becomeSingleTree,
+    //     //     becomeDoubleBox,
+    //     //     becomeBasicNeedle,
+    //     // };
+
+    //     // int numObstacles = sizeof(possibleObstacles)/sizeof(possibleObstacles[0]);
+    //     // auto targetObstacle = possibleObstacles[rand() % numObstacles];
+    //     // auto targetObstacle = testFunc;
+
+    //     // becomeBird();
+    //     // becomeBasicNeedle();
+    //     // becomeSingleTree();
+    //     // becomeDoubleBox();
+
+    //     auto targetObstacle = becomeSingleTree;
+
+    //     targetObstacle(obstacle);
+
+    //     // void (Obstacle::*first)() = becomeSingleTree;
+
+    //     // *targetObstacle ();
+
+    // }
+
 class Obstacle {
     protected:
     bool isEmpty;
     double position;
     int col;
-    int constructorIndex;
-    ObstacleComponent components[12];
 
     public:
+    int constructorIndex;
+    ObstacleComponent components[12];
     Obstacle() :
     isEmpty(true)
-    // col(-1),
-    // position(-1)
     {
-        // becomeDoubleBox();
-        // reset(17);
     }
 
     /**
      * Displays its contents onto the screen 
      */
     void display(Display display) {
-        // update(500);
         if(isEmpty) {
-            display.writeCharAt(0, 2, 'E');
+            display.writeCharAt(0, 2, 'E'); // keep for now since nothing should actually be empty
             return;
         }
 
         for(ObstacleComponent &component : components) {
             if(component.getIsEmpty()) {
-                // display.writeCharAt(
-                //     component.getDRow(),
-                //     col + component.getDCol(),
-                //     'a' + countNonEmptyComponents() - 1
-                // );
-
                 continue;
             }
 
@@ -142,11 +165,6 @@ class Obstacle {
         return getRightBound() < 0;
     }
 
-    // void bodgeReset() {
-    //     position = 13*100;
-    //     col = 13;
-    // }
-
     int countNonEmptyComponents() {
         int sum = 0;
         for(ObstacleComponent component : components) {
@@ -157,41 +175,29 @@ class Obstacle {
         return sum;
     }
 
+    /// Obstacle identity management ///
+
     void reset(int pos) {
         col = pos;
         position = col*100;
         isEmpty = false;
         constructorIndex = 0;
 
-        becomeRandom();
+        becomeRandom(*this);
     }
 
+    void becomeRandom(Obstacle obstacle) {
+        void (Obstacle::*possibleObstacles[])() {
+            &becomeBasicNeedle,
+            &becomeSingleTree,
+            &becomeBird,
+            &becomeDoubleBox,
+        };
 
-    void becomeRandom() {
-        // list of each "become" function, to be randomly chosen and called
-        // void (Obstacle::*possibleObstacles[])() = {
-        //     becomeSingleTree,
-        //     becomeDoubleBox,
-        //     becomeBasicNeedle,
-        // };
-
-        // int numObstacles = sizeof(possibleObstacles)/sizeof(possibleObstacles[0]);
-        // auto targetObstacle = possibleObstacles[rand() % numObstacles];
-        // auto targetObstacle = testFunc;
-
-        // becomeBird();
-        becomeBasicNeedle();
-        // becomeSingleTree();
-        // becomeDoubleBox();
-
-        // auto targetObstacle = &becomeSingleTree;
-
-        // &targetObstacle;
-
-    }
-
-    int testFunc() {
-        return 5;
+        int numObstacles = sizeof(possibleObstacles)/sizeof(possibleObstacles[0]);
+        auto targetObstacle = &possibleObstacles[rand() % numObstacles];
+        
+        (this->*targetObstacle[0])();
     }
 
     /**
@@ -201,9 +207,6 @@ class Obstacle {
         for(ObstacleComponent &component : components) {
             component.becomeEmpty();
         }
-
-        // isEmpty = false;
-        // constructorIndex = 0;
     }
 
     void becomeSingleTree() {
@@ -219,9 +222,8 @@ class Obstacle {
 
     void becomeBasicNeedle() {
         becomeGeneric();
-        // components[constructorIndex++].becomeBird(-2);
         components[constructorIndex++].becomeBird(0);
-        components[constructorIndex++].becomeTree(3);
+        components[constructorIndex++].becomeTree(2);
     }
     
     void becomeBird() {

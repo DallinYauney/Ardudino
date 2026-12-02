@@ -13,7 +13,6 @@ class ObstacleComponent {
     dRow(0),
     dCol(0),
     // characterCode(0b00100000)
-    // characterCode(0)
     characterCode(0b00101111)
     {}
 

@@ -1,11 +1,8 @@
 #include "Display.h"
 #include "Button.h"
-// #include <string>
 
 class Popup {
     public:
-    // std::string firstLine;
-    // std::string secondLine;
     Display *lcd;
     String firstLine;
     String secondLine;
@@ -14,7 +11,6 @@ class Popup {
 
     Popup(Display *lcd) :
     lcd(lcd),
-    // Popup():
     gameGoodSoFar(true)
     {}
 
@@ -33,12 +29,10 @@ class Popup {
             firstLine  = "Game Over!";
             secondLine = "Press To Restart";
 
-            // display.clear();
             lcd->clear();
 
             gameGoodSoFar = false;
 
-            // return true;
             return button.justPressed();
         }
 
@@ -51,12 +45,10 @@ class Popup {
 
     void beginGame() {
         showLineCentered("Welcome!", 0);
-        // showLineCentered("WW", 1);
-        showLineCentered("Button to Jump!", 1);
+        showLineCentered("Button to Jump", 1);
     }
 
     private:
-    // void showLineCentered(Display display, std::string text, int row) {
     void showLineCentered(String text, int row) {
         int blanks = 16 - text.length();
         int startOffset = blanks / 2;
