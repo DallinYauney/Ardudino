@@ -1,4 +1,5 @@
 #include "Display.h"
+#include "Animations/sprites.cpp"
 // #include <string>
 
 // Implement methods for the DisplayCursor positioner class
@@ -22,10 +23,12 @@ int DisplayCursor::getCol() const { return col; }
 // Implement Display logic methods
 Display::Display()
    : cursor(),
-     lcd(12, 11, 5, 4, 3, 2)
+   //   lcd(12, 11, 5, 4, 3, 2)
+   lcd(12, 8, 11, 5, 4, 3, 2)
    {  // Pin mappings
    // delay(3);
       begin();
+      writeCustomSprites();
    }
 
 void Display::begin() {
@@ -77,4 +80,17 @@ void Display::clearCharAt(int row, int col) {
    // F() macro: stores constant string literals directly in flash memory
    lcd.write(' ');  // Saves SRAM (dynamic memory), overwrite exactly 1 character
    // delay(3);
+}
+
+void Display::writeCustomSprites() {
+   lcd.createChar(0, ground1);
+   lcd.createChar(1, ground2);
+
+   lcd.createChar(2, jumpUp1);
+   lcd.createChar(3, jumpDown1);
+
+   lcd.createChar(4, jumpUp2);
+   lcd.createChar(5, jumpDown2);
+
+   lcd.createChar(7, jumpTop);
 }

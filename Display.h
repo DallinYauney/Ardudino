@@ -3,8 +3,8 @@
 
 #include <Arduino.h>
 #include <LiquidCrystal.h>
-// #include <string>
 #include "Utils.h"
+// #include "Animations/sprites.cpp"
 
 // Concrete implementation of the IPositionable interface for tracking cursor position
 class DisplayCursor : public IPositionable {
@@ -25,6 +25,7 @@ class Display {
 private:
    DisplayCursor cursor; // Uses the concrete implementation internally
    LiquidCrystal lcd;  // Class composition
+   void writeCustomSprites();
 
 public:
    Display();

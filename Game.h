@@ -21,6 +21,7 @@ private:
    bool gameActive;
    unsigned long prevTimestamp;
    int gameSpeed;
+   float acceleration;
 
    // int cactusCol;
    // int score;

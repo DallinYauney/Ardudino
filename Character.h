@@ -15,6 +15,8 @@ private:
 public:
    CharacterPosition();
    void set(int newRow, int newCol);
+   void setRow(int newRow);
+   void setCol(int newCol);
    // void next();
    int getRow();
    int getCol();
@@ -28,6 +30,10 @@ private:
    void updatePosition();
    double velocity;
    double height;
+   char LCDCharCode;
+   int runSprite;
+   // char groundSprites[2];
+   // char jumpSprites[5];
    // Button &button;
 
 

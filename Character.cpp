@@ -1,9 +1,6 @@
 #include "Character.h"
 #include "Display.h"
 
-// TODO: make different sprites for jump stuff
-char charCode = 0b10111100;
-
 // Implement methods for the CharacterPosition class
 CharacterPosition::CharacterPosition() :
 row(1),
@@ -15,11 +12,15 @@ void CharacterPosition::set(int newRow, int newCol) {
    col = newCol;
 }
 
+void CharacterPosition::setRow(int newRow) { row = newRow; }
+void CharacterPosition::setCol(int newCol) { col = newCol; }
+
 int CharacterPosition::getRow() { return row; }
 int CharacterPosition::getCol() { return col; }
 
 
 Character::Character() :
+LCDCharCode(0),
 velocity(0),
 height(0)
    { }
@@ -30,24 +31,40 @@ height(0)
  */
 void Character::handleJump(Button &button) {
    if(button.justPressed() && height <=10) {
-      height = 50;
+      height = 30;
       velocity = 50;
    }
 }
 
 /**
  * Updates the position of the character on the display.
- * TODO: Set custom sprites for intermediate heights.
  */
 void Character::updatePosition() {
-   if(height < 100) {
-      position.set( 1, position.getCol() );
+   if(height < 10) {
+      position.setRow(1);
+      LCDCharCode = runSprite;
+      runSprite = ++runSprite % 2;
+   } else if(height < 100) {
+      position.setRow(1);
+      if(velocity > 0) {
+         LCDCharCode = 2; // Jump 1
+      } else {
+         LCDCharCode = 3; // Jump 1 reverse
+      }
+   } else if(height < 120) {
+      position.setRow(0);
+      if(velocity > 0) {
+         LCDCharCode = 4; // Jump 2
+      } else {
+         LCDCharCode = 5; // Jump 2 reverse
+      }
    } else {
-      position.set( 0, position.getCol() );
+      position.setRow(0);
+      LCDCharCode = 7;
    }
 }
 
-const float velocityDampen = 100;
+const float velocityDampen = 120;
 
 void Character::update(int deltaTime, Button &button) {
    // increase gravity if button not pressed
@@ -81,7 +98,8 @@ void Character::display(Display display) {
    display.writeCharAt(
       position.getRow(),
       position.getCol(),
-      charCode
+      LCDCharCode
+      // byte(0)
    );
 }
 

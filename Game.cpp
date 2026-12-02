@@ -21,8 +21,7 @@ void Game::begin() {
    randomSeed(analogRead(A0)); // Seed randomizer using background static voltage noise (random.seed())
 
    popup.beginGame();
-   // display.writeTextAt(1,1,"Test");
-   delay(1500);
+   delay(1000);
    score.setScore(0);
 }
 

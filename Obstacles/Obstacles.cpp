@@ -52,7 +52,7 @@ class Obstacle {
      */
     void update(int deltaTime) {
         if(isEmpty) return;
-        position -= 0.25 * deltaTime; // scroll left at set speed
+        position -= 0.4 * deltaTime; // scroll left at set speed
         col = (int)floor(position / 100);
     }
 
