@@ -10,6 +10,7 @@ Game::Game() :
    // obstacleManager(ObstacleManager(&character.getPosition())),
    // obstacleManager(),
    // score(Score()),
+   acceleration(1),
    popup(&display),
    gameActive(true)
    {}
@@ -40,53 +41,28 @@ bool Game::update() {
       bool restart = popup.update(deltaTime, false, button);
       popup.display();
 
-      // score.setScore(deltaTime);
-      // score.display(display);
-
       return restart;
    }
+
+   acceleration += 0.000015 * deltaTime;
+
+   deltaTime *= acceleration;
+
    // Handle physics frame updates
    button.update(deltaTime);
    character.update(deltaTime, button);
 
-   // gameActive = !obstacleManager.update(deltaTime);
    gameActive = !obstacleManager.update(deltaTime, character.getPosition());
-   // obstacleManager.update(300, character.getPosition());
-   // character.getPosition();
-   // obstacleManager.update(300);
 
-   // score.update(deltaTime);
-   // score.setScore(obstacleManager.getFirst().getPosition());
-   score.setScore(character.getVelocity());
-   // score.setScore(character.getHeight());
-   // score.setScore(character.getPosition().getRow());
-
-   // score.setScore(234);
-   // popup.update(deltaTime);
+   score.update(deltaTime);
    
    /// DISPLAY ///
    display.clear();
-
-   // display.clearCharAt(0,0);
-   // display.clearCharAt(1,0);
 
    // Have each component render their contents to the display
    character.display(display);
    obstacleManager.display(display);
    score.display(display); // Display renders on top of obstacles, so it gets called after
 
-   // popup.display(display); // Popup shows over everything, so it's very last
-   // button.debug(display);
-
-   // display.writeCharAt(0, 4, 
-   //    // digitToLCDChar(character.getRow())
-   //    48 + character.getRow()
-   // );
-   // display.writeCharAt(0, 5, 
-   //    // digitToLCDChar(character.getPosition().getRow())
-   //    48 + character.getPosition().getRow()
-   // );
-
-   // return result;
    return false;
 }
