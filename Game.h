@@ -5,6 +5,7 @@
 #include "Character.h"
 #include "Display.h"
 #include "ObstacleManager.cpp"
+// #include "Button.cpp"
 #include "Score.cpp"
 #include "Popup.cpp"
 
@@ -13,9 +14,11 @@ private:
    Display display;
    Character character;
    ObstacleManager obstacleManager;
+   Button button;
    Score score;
    Popup popup;
 
+   bool gameActive;
    unsigned long prevTimestamp;
    int gameSpeed;
 

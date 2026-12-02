@@ -7,22 +7,8 @@ class ObstacleComponent {
 
     public:
     char characterCode;
-    // ObstacleComponent() {
-    //     isEmpty = true;
-    //     dRow = 0;
-    //     dCol = 0;
-    //     characterCode = 0;
-    // }
-    
-    // ObstacleComponent(bool isEmpty, int dRow, int dCol, char characterCode) {
-    //     isEmpty = isEmpty;
-    //     dRow = dRow;
-    //     dCol = dCol;
-    //     characterCode = characterCode;
-    // }
 
     ObstacleComponent() :
-    // isEmpty(true)
     isEmpty(true),
     dRow(0),
     dCol(0),
@@ -30,13 +16,6 @@ class ObstacleComponent {
     // characterCode(0)
     characterCode(0b00101111)
     {}
-
-    // ObstacleComponent(bool isEmpty, int dRow, int dCol, char characterCode) :
-    // isEmpty(isEmpty),
-    // dRow(dRow),
-    // dCol(dCol),
-    // characterCode(characterCode)
-    // {}
 
     int getDRow() {
         return dRow;
@@ -54,18 +33,27 @@ class ObstacleComponent {
         return isEmpty;
     }
 
+    void becomeEmpty() {
+        isEmpty = true;
+        dRow = 0;
+        dCol = 0;
+        characterCode = 'q';
+    }
+
     void becomeTree(int pos) {
         isEmpty = false;
         dRow = 1;
         dCol = pos;
-        characterCode = 0b11001000;
+        // characterCode = 0b11001000;
+        characterCode = 0b01011100;
     }
 
     void becomeBird(int pos) {
         isEmpty = false;
         dRow = 0;
         dCol = pos;
-        characterCode = 0b11011010;
+        // characterCode = 0b11011010;
+        characterCode = 0b11001101;
     }
 
     void becomeBox(int pos) {

@@ -6,29 +6,26 @@
 
 class ObstacleManager {
     private:
-    // std::array<Obstacle, 4> obstacles;
     CharacterPosition *characterPosition;
-    Obstacle obstacles[1];
+    Obstacle obstacles[2];
 
     public:
-    ObstacleManager(CharacterPosition* characterPosition) :
-        characterPosition(characterPosition)
-        {
-            // obstacles[0].becomeSingleTree();
-            obstacles[0].reset(17);
-        }
+    // ObstacleManager(CharacterPosition *characterPosition) :
+    // characterPosition(characterPosition)
+    ObstacleManager()
+    {
+        // obstacles[0].becomeSingleTree();
+        obstacles[0].reset(17);
+        obstacles[1].reset(25);
+    }
 
     /**
      * called every frame. returns true if the game should end, else false
      */
-    bool update(int deltaTime) {
+    bool update(int deltaTime, CharacterPosition testPos) {
         for(Obstacle &obstacle : obstacles) {
-            // TODO: if an obstacle isOffscreenLeft, remove it and generate a new
-            //   one in offscreen right in its place.
             if(obstacle.isOffscreenLeft()) {
-                // obstacle.bodgeReset();
-
-                int spawnLocation = max(13, getRightBound() + 2);
+                int spawnLocation = max(17, getRightBound() + 7);
                 obstacle.reset(spawnLocation);
             }
 
@@ -36,21 +33,34 @@ class ObstacleManager {
             obstacle.update(deltaTime);
 
             // if an obstacle is colliding with the player, return `true`
-            if(obstacle.hasCollision(characterPosition)) return true;
+            if(obstacle.hasCollision(testPos)) {
+                return true;
+            }
         }
 
         return false;
     }
 
-    void display(Display display) {
-        // for(int i=0; i<4; i++) {
-        //     obstacles[i].display(display);
-        // }
+    bool update(int deltaTime) {
+        for(Obstacle &obstacle : obstacles) {
+            obstacle.update(deltaTime);
+        }
+    }
 
+    void display(Display display) {
         for(Obstacle &obstacle : obstacles) {
             obstacle.display(display);
         }
+
+        // display.writeCharAt(0, 0, 'f');
     }
+
+    // char getCharacterRow() {
+    //     if(characterPosition.getRow() == 0) {
+    //         return 'T';
+    //     }
+    //     return 'B';
+    // }
 
     int getRightBound() {
         int max = obstacles[0].getRightBound();
@@ -63,5 +73,9 @@ class ObstacleManager {
             }
         }
         return max;
+    }
+
+    Obstacle getFirst() {
+        return obstacles[0];
     }
 };

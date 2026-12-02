@@ -12,7 +12,7 @@ void DisplayCursor::set(int newRow, int newCol) {
 }
 
 void DisplayCursor::next() {
-   col = (col + 1) % 16; // Matrix dimensions
+   col = (col + 1); // Matrix dimensions
 }
 
 int DisplayCursor::getRow() const { return row; }
@@ -31,25 +31,27 @@ void Display::begin() {
    // delay(3);
 }
 
-void Display::writeCharAt(int row, int col, char character) {
-   lcd.setCursor(col % 16, row);
+const void Display::writeCharAt(int row, int col, char character) {
+   lcd.setCursor(col, row);
    lcd.write(character);
-   cursor.set(row, col);
+   // cursor.set(row, col);
    // delay(3);
 }
 
 // void Display::writeTextAt(int row, int col, const std::string text) {
-void Display::writeTextAt(int row, int col, const String text) {
-   lcd.setCursor(col % 16, row);
+const void Display::writeTextAt(int row, int col, String text) {
+   // lcd.setCursor(col, row);
+   // lcd.setCursor(0,1);
    for(char letter : text) {
-      lcd.print(letter);
+      // lcd.write(letter);
+      writeCharAt(row, col++, letter);
    }
    // lcd.print(text);
    // delay(3);
 }
 
 void Display::writeIntAt(int row, int col, int value) {
-   lcd.setCursor(col % 16, row);
+   lcd.setCursor(col, row);
    lcd.print(value);
    // delay(3);
 }
@@ -69,7 +71,7 @@ void Display::clearRow(int row) {
 }
 
 void Display::clearCharAt(int row, int col) {
-   lcd.setCursor(col % 16, row);
+   lcd.setCursor(col, row);
    // F() macro: stores constant string literals directly in flash memory
    lcd.write(' ');  // Saves SRAM (dynamic memory), overwrite exactly 1 character
    // delay(3);

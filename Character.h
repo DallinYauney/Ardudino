@@ -3,41 +3,47 @@
 
 #include "Utils.h"
 #include "Display.h"
+#include "Button.h"
 
 // Concrete implementation of IPositionable for character coordinates
-class CharacterPosition : public IPositionable {
+// class CharacterPosition : public IPositionable {
+class CharacterPosition {
 private:
    int row;
    int col;
 
 public:
    CharacterPosition();
-   void set(int newRow, int newCol) override;
-   void next() override;
-   int getRow() const override;
-   int getCol() const override;
+   void set(int newRow, int newCol);
+   // void next();
+   int getRow();
+   int getCol();
 };
 
 class Character {
 private:
    CharacterPosition position;
    int jumpTimer; //integer tracker
-   void handleJump();
+   void handleJump(Button &button);
    void updatePosition();
    float velocity;
    float height;
+   // Button &button;
+
 
 public:
+   // Character(Button &button);
    Character();
 
 
-   void update(int deltaTime);
+   void update(int deltaTime, Button &button);
    void display(Display display);
    int getCol();
    int getRow();
    float getHeight();
    void jump();
-   CharacterPosition* getPosition();
+   CharacterPosition getPosition();
+   float getVelocity();
 };
 
 #endif

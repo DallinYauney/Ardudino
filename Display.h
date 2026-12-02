@@ -8,6 +8,7 @@
 
 // Concrete implementation of the IPositionable interface for tracking cursor position
 class DisplayCursor : public IPositionable {
+// class DisplayCursor {
 private:
    int row; // explicit declaration
    int col;
@@ -29,9 +30,9 @@ public:
    Display();
 
    void begin();
-   void writeCharAt(int row, int col, char character);
+   const void writeCharAt(int row, int col, char character);
    // void writeTextAt(int row, int col, const std::string text);
-   void writeTextAt(int row, int col, const String text);
+   const void writeTextAt(int row, int col, String text);
    void writeIntAt(int row, int col, int value);
    void clear();
    void clearRow(int row);

@@ -17,6 +17,7 @@ class Obstacle {
     // position(-1)
     {
         // becomeDoubleBox();
+        // reset(17);
     }
 
     // Obstacle(int row, ObstacleComponent componentList[12]) :
@@ -31,7 +32,7 @@ class Obstacle {
     void display(Display display) {
         // update(500);
         if(isEmpty) {
-            // display.writeCharAt(0, 1, 'e');
+            display.writeCharAt(0, 2, 'E');
             return;
         }
 
@@ -46,9 +47,17 @@ class Obstacle {
                 continue;
             }
 
+            if(globalCol(component) < 0) {
+                component.becomeEmpty();
+                continue;
+            }
+
             display.writeCharAt(
-                component.getDRow(),
-                col + component.getDCol(),
+                globalRow(component),
+                globalCol(component),
+
+                // 0,2,
+
                 // 'y'
                 component.getChar()
             );
@@ -60,25 +69,45 @@ class Obstacle {
      */
     void update(int deltaTime) {
         if(isEmpty) return;
-        position -= 0.13 * deltaTime; // scroll left at set speed
+        position -= 0.25 * deltaTime; // scroll left at set speed
         col = (int)(position / 100);
     }
 
-    bool hasCollision(CharacterPosition *player) {
-        for(ObstacleComponent component : components) {
+    int getPosition() {
+        return position;
+    }
+
+    int globalRow(ObstacleComponent component) {
+        return component.getDRow();
+    }
+
+    int globalCol(ObstacleComponent component) {
+        return component.getDCol() + col;
+    }
+
+    bool isOnScreen(ObstacleComponent component) {
+        int componentRow = globalRow(component);
+
+        if(componentRow < 0) return false;
+        if(componentRow >=16) return false;
+
+        return true;
+    }
+
+    bool hasCollision(CharacterPosition &player) {
+        for(ObstacleComponent &component : components) {
             if(component.getIsEmpty()) continue;
 
-            int globalRow = component.getDRow();
-            int globalCol = col + component.getDCol();
             if(
-                player->getRow() == globalRow &&
-                player->getCol() == globalCol
+                player.getRow() == globalRow(component) && 
+                player.getCol() == globalCol(component)
             ) {
                 return true;
             }
         }
         return false;
     }
+
     bool getIsEmpty() {
         return isEmpty;
     }
@@ -119,10 +148,10 @@ class Obstacle {
         return getRightBound() < 0;
     }
 
-    void bodgeReset() {
-        position = 13*100;
-        col = 13;
-    }
+    // void bodgeReset() {
+    //     position = 13*100;
+    //     col = 13;
+    // }
 
     int countNonEmptyComponents() {
         int sum = 0;
@@ -134,8 +163,8 @@ class Obstacle {
         return sum;
     }
 
-    void reset(int col) {
-        col = col;
+    void reset(int pos) {
+        col = pos;
         position = col*100;
         isEmpty = false;
         constructorIndex = 0;
@@ -156,22 +185,31 @@ class Obstacle {
         // auto targetObstacle = possibleObstacles[rand() % numObstacles];
         // auto targetObstacle = testFunc;
 
+        // becomeBird();
+        becomeBasicNeedle();
+        // becomeSingleTree();
+        // becomeDoubleBox();
+
         // auto targetObstacle = &becomeSingleTree;
 
         // &targetObstacle;
 
-        // becomeSingleTree();
-        becomeDoubleBox();
-        // becomeBasicNeedle();
     }
 
     int testFunc() {
         return 5;
     }
 
+    /**
+     * TODO: remove/deprecate this function in lieu of reset()
+     */
     void becomeGeneric() {
-        isEmpty = false;
-        constructorIndex = 0;
+        for(ObstacleComponent &component : components) {
+            component.becomeEmpty();
+        }
+
+        // isEmpty = false;
+        // constructorIndex = 0;
     }
 
     void becomeSingleTree() {
@@ -187,8 +225,14 @@ class Obstacle {
 
     void becomeBasicNeedle() {
         becomeGeneric();
+        // components[constructorIndex++].becomeBird(-2);
         components[constructorIndex++].becomeBird(0);
         components[constructorIndex++].becomeTree(3);
+    }
+    
+    void becomeBird() {
+        becomeGeneric();
+        components[constructorIndex++].becomeBird(0);
     }
 
 };
